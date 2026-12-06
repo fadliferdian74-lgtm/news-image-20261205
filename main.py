@@ -7,6 +7,9 @@ bytes to the grader: it reads page.png from the repository, checks it
 against the gate's limits, and writes it, unchanged, to the output
 directory as entry.png. It runs on the Python standard library alone,
 with no network, and writes the same bytes on every run.
+
+Saturday 5 December 2026: 33 stories, 13 panels with data ribbons,
+18 exclusions named in DATE CHECK, page.png 347,955 bytes at build.
 """
 
 import os
@@ -16,6 +19,7 @@ from pathlib import Path
 
 MAX_BYTES = 1_048_576  # the gate's 1 MiB cap
 MAX_DIMENSION = 1024  # the gate's width/height cap, in pixels
+EXPECTED_DIMENSION = 1024  # this edition's sheet is a full square
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 PAGE_NAME = "page.png"
 
@@ -76,6 +80,10 @@ def validate(data: bytes) -> None:
         raise SystemExit(
             f"error: {PAGE_NAME} is {width}x{height}, over the "
             f"{MAX_DIMENSION} pixel cap")
+    if width != EXPECTED_DIMENSION or height != EXPECTED_DIMENSION:
+        raise SystemExit(
+            f"error: {PAGE_NAME} is {width}x{height}, expected "
+            f"{EXPECTED_DIMENSION}x{EXPECTED_DIMENSION}")
 
 
 def main() -> int:
